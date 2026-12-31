@@ -1,6 +1,6 @@
 # hugo-theme-gnome
 
-An editorial field-manual Hugo theme with 16-bit cyberpunk/nature pixel art and a gnome mascot. Man-page structure, an all-OpenMono type system (OpenMono Kinky for body text, OpenMono Condensed for display, Open Mono for code), stamp-style link backgrounds, tabbed interactive panels, the Tokyo Night palette (Tokyo Night Day for light mode), original pixel-art scenes and sprites, and light, dark, and auto themes. Built for a personal site that is a consulting front page, resume, and blog in one.
+An editorial Hugo theme with 16-bit cyberpunk/nature pixel art, full-bleed landscape backgrounds with generous negative space, and a gnome mascot. Open section layout with sentence-case typography, an all-OpenMono type system (OpenMono Kinky for body text, OpenMono Condensed for display, Open Mono for code), stamp-style link backgrounds, tabbed interactive panels, the Tokyo Night palette (Tokyo Night Day for light mode), original pixel-art scenes and sprites, and light, dark, and auto themes. Built for a personal site that is a consulting front page, resume, and blog in one.
 
 Standard Hugo only. Plain CSS, one small script for the theme toggle, and no asset build pipeline.
 
@@ -75,21 +75,21 @@ params:
 - **Open Mono** (SIL Open Font License) is used for inline code and code blocks; all fonts are self-hosted with metric-matched local fallbacks.
 - Prose links use a solid stamp-style background with a contrasting ink color; navigation, band links, footer links, and copy buttons use the same highlight language on hover and focus.
 - The contact panel switches between an `email` tab and an `agent` tab using a small accessible `components.js` script; the agent tab includes a copyable prompt.
-- Band sections use a left rail heading column on desktop and stack on narrow screens.
+- Sections flow openly with generous negative space and alternating alignment instead of card grids or ruled panels. Headings use natural sentence case with minimal capitals.
 - Font license files live in `static/gnome/fonts/`.
 
 ## Pixel Art
 
 Original pixel art in `static/gnome/img/`:
 
-- `hero-scene.svg`, `hero-scene-day.svg` — 210x140 (2x output 420x280) cyberpunk/nature hero landscape in night and day variants: layered cumulus clouds, sky glow, mountains, rocky cliffs with waterfalls, pine forest, lake reflections, and lantern glow
+- `site-bg.svg`, `site-bg-day.svg` — 320x200 (2x output 640x400) full-bleed landscape backgrounds for the hero and page headers, with open sky and calm water on the left for content and cliffs, waterfalls, trees, and a foreground bank on the right; night and day variants
 - `gnome-hero-sheet.svg` — three-frame 48x48 high-fidelity gnome sprite sheet (2x output 288x96) for the lantern animation over the hero scene
 - `horizon-strip.svg`, `horizon-strip-day.svg` — repeating 128x16 (2x output 256x32) skyline, cliff, and forest strip above the footer
 - `under-construction.gif`, `under-construction.png` — animated 288x32 pixel banner at the top of every page (static frame for reduced motion)
 - `gnome-mark.svg`, `favicon.svg` — gnome head mark and site icon
 - `gnome-walk.svg` — footer sprite
 - `gnome-404.svg` — 60x48 lost gnome scene with question mark
-- `icon-cloud.svg`, `icon-spark.svg`, `icon-gear.svg`, `icon-lantern.svg`, `icon-mushroom.svg` — 16x16 engagement and section icons
+- `icon-cloud.svg`, `icon-spark.svg`, `icon-gear.svg`, `icon-lantern.svg`, `icon-mushroom.svg` — 32x32 (64px output) high-fidelity engagement and section sprites
 
 Pixel art is rendered at integer scale with `image-rendering: pixelated`. The hero animation uses CSS `steps()` and stops under `prefers-reduced-motion`.
 
