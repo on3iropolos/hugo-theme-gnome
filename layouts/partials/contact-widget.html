@@ -1,0 +1,35 @@
+<div class="contact-widget" data-tabs>
+    <div class="tabs-bar">
+        <div class="tabs" role="tablist" aria-label="Ways to start a conversation">
+            <button class="tab-button" type="button" role="tab" id="contact-tab-email" aria-controls="contact-panel-email" aria-selected="true" data-tab="email">email</button>
+            <span class="tab-sep" aria-hidden="true">/</span>
+            <button class="tab-button" type="button" role="tab" id="contact-tab-agent" aria-controls="contact-panel-agent" aria-selected="false" tabindex="-1" data-tab="agent">agent</button>
+        </div>
+        <span class="tabs-hint" aria-hidden="true">choose a path</span>
+    </div>
+    <div class="tab-panel is-active" id="contact-panel-email" role="tabpanel" aria-labelledby="contact-tab-email" data-tab-panel="email">
+        <div class="contact-card">
+            <span class="engagement-icon" aria-hidden="true">
+                <img src="{{ "gnome/img/icon-lantern.svg" | relURL }}" width="32" height="32" alt="">
+            </span>
+            <div class="contact-copy">
+                <p class="contact-lead">Have a goal in mind? Send the goal, the timeline, and what you've tried so far.</p>
+                {{- with site.Params.email }}
+                <p class="contact-email"><a href="mailto:{{ . }}?subject=Engagement%20inquiry">{{ . }}</a></p>
+                {{- end }}
+            </div>
+        </div>
+    </div>
+    <div class="tab-panel" id="contact-panel-agent" role="tabpanel" aria-labelledby="contact-tab-agent" data-tab-panel="agent">
+        <div class="prompt-box">
+            <div class="prompt-line">
+                <span class="prompt-mark" aria-hidden="true">&gt;</span>
+                <p class="prompt-text" id="agent-brief">You are helping me write a short email to Adelore Lessard ({{ site.Params.email }}) about a cloud architecture, agentic development, or DevOps engagement. Ask me for the goal, the timeline, constraints, and what we have tried, then draft the email without inventing facts.</p>
+            </div>
+            <div class="prompt-actions">
+                <button type="button" class="copy-button" data-copy-target="#agent-brief" data-copy-idle="copy prompt" data-copy-done="copied">copy prompt</button>
+            </div>
+        </div>
+        <p class="tab-note">Paste this into your coding agent, or skip the agent and write to the address in the email tab.</p>
+    </div>
+</div>

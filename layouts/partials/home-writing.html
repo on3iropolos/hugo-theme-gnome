@@ -3,15 +3,18 @@
 {{- with $recent -}}
 <section class="band" id="writing">
     <div class="band-head">
-        <h2 class="band-title"><span class="band-num">02</span> Recent writing</h2>
+        <h2 class="band-title"><span class="band-num">02</span><span class="band-icon" aria-hidden="true"><img src="{{ "gnome/img/icon-spark.svg" | relURL }}" width="18" height="18" alt=""></span> Recent writing</h2>
+        <p class="band-desc">Notes from the field.</p>
         {{- with site.GetPage "/posts" }}
         <a class="band-link" href="{{ .RelPermalink }}">all writing &rarr;</a>
         {{- end }}
     </div>
-    <ul class="writing-list">
-        {{- range . }}
-        {{- partial "writing-item.html" . }}
-        {{- end }}
-    </ul>
+    <div class="band-body">
+        <ul class="writing-list">
+            {{- range . }}
+            {{- partial "writing-item.html" . }}
+            {{- end }}
+        </ul>
+    </div>
 </section>
 {{- end -}}

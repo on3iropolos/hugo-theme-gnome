@@ -13,7 +13,8 @@ Hugo theme — editorial field manual with a 16-bit gnome mascot.
 |-----------|---------|
 | `layouts/` | Hugo templates |
 | `static/gnome/css/` | Plain CSS |
-| `static/gnome/js/` | Theme toggle script |
+| `static/gnome/js/` | Theme toggle and tab/copy components |
+| `static/gnome/fonts/` | Self-hosted Anton and IBM Plex Mono fonts with licenses |
 | `static/gnome/img/` | Pixel-art SVG sprites |
 | `archetypes/` | Content archetypes |
 

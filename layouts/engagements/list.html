@@ -1,5 +1,6 @@
 {{ define "main" }}
 <header class="page-head">
+    {{ partial "page-badge.html" . }}
     <p class="eyebrow">Consulting</p>
     <h1>{{ .Title }}</h1>
     {{- with .Description }}
@@ -31,8 +32,11 @@
 </div>
 <section class="band">
     <div class="band-head">
-        <h2 class="band-title">Start a conversation</h2>
+        <h2 class="band-title"><span class="band-icon" aria-hidden="true"><img src="{{ "gnome/img/icon-lantern.svg" | relURL }}" width="18" height="18" alt=""></span> Start a conversation</h2>
+        <p class="band-desc">Email or hand a prompt to your agent.</p>
     </div>
-    {{ partial "contact-card.html" . }}
+    <div class="band-body">
+        {{ partial "contact-widget.html" . }}
+    </div>
 </section>
 {{ end }}

@@ -1,5 +1,6 @@
 {{ define "main" }}
 <header class="page-head">
+    {{ partial "page-badge.html" . }}
     <p class="eyebrow">Writing</p>
     <h1>{{ .Title }}</h1>
     {{- with .Description }}

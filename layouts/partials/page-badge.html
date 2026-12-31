@@ -1,0 +1,10 @@
+{{- $section := .Section | lower -}}
+{{- $icon := "icon-lantern.svg" -}}
+{{- if eq $section "posts" -}}
+    {{- $icon = "icon-spark.svg" -}}
+{{- else if eq $section "about" -}}
+    {{- $icon = "icon-mushroom.svg" -}}
+{{- else if eq $section "engagements" -}}
+    {{- $icon = "icon-cloud.svg" -}}
+{{- end -}}
+<span class="page-badge" aria-hidden="true"><img src="{{ printf "gnome/img/%s" $icon | relURL }}" width="32" height="32" alt=""></span>

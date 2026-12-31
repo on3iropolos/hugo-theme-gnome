@@ -1,6 +1,9 @@
 <section class="band" id="contact">
     <div class="band-head">
-        <h2 class="band-title"><span class="band-num">03</span> Contact</h2>
+        <h2 class="band-title"><span class="band-num">03</span><span class="band-icon" aria-hidden="true"><img src="{{ "gnome/img/icon-lantern.svg" | relURL }}" width="18" height="18" alt=""></span> Contact</h2>
+        <p class="band-desc">Tell me what you want to move.</p>
     </div>
-    {{ partial "contact-card.html" . }}
+    <div class="band-body">
+        {{ partial "contact-widget.html" . }}
+    </div>
 </section>

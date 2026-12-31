@@ -1,6 +1,6 @@
 # hugo-theme-gnome
 
-An editorial field-manual Hugo theme with 16-bit cyberpunk/nature pixel art and a gnome mascot. Man-page structure, monospace typography, the Tokyo Night palette (Tokyo Night Day for light mode), original pixel-art scenes and sprites, and light, dark, and auto themes. Built for a personal site that is a consulting front page, resume, and blog in one.
+An editorial field-manual Hugo theme with 16-bit cyberpunk/nature pixel art and a gnome mascot. Man-page structure, condensed display typography (Anton) with IBM Plex Mono body text, stamp-style link backgrounds, tabbed interactive panels, the Tokyo Night palette (Tokyo Night Day for light mode), original pixel-art scenes and sprites, and light, dark, and auto themes. Built for a personal site that is a consulting front page, resume, and blog in one.
 
 Standard Hugo only. Plain CSS, one small script for the theme toggle, and no asset build pipeline.
 
@@ -67,6 +67,15 @@ params:
 - **Engagements** (`content/engagements/*.md`): pages with `summary`, `fit`, `icon`, and `weight` front matter. Icons live in `static/gnome/img/` and include `icon-cloud.svg`, `icon-spark.svg`, `icon-gear.svg`, `icon-lantern.svg`, and `icon-mushroom.svg`.
 - **Writing** (`content/posts/`): paginated list and article pages. Use a `summary` front matter field for list text.
 - **Resume** and **About**: regular section pages rendered as prose.
+
+## Typography and Interactive Elements
+
+- **Anton** (SIL Open Font License) is self-hosted for display headings, buttons, and brand text.
+- **IBM Plex Mono** (SIL Open Font License) is self-hosted for body copy and UI labels.
+- Prose links use a solid stamp-style background with a contrasting ink color; navigation, band links, footer links, and copy buttons use the same highlight language on hover and focus.
+- The contact panel switches between an `email` tab and an `agent` tab using a small accessible `components.js` script; the agent tab includes a copyable prompt.
+- Band sections use a left rail heading column on desktop and stack on narrow screens.
+- Font license files live in `static/gnome/fonts/`.
 
 ## Pixel Art
 
