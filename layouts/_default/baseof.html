@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode | default "en-us" }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    {{- $title := site.Title -}}
+    {{- if not .IsHome -}}
+        {{- $title = printf "%s — %s" .Title site.Title -}}
+    {{- else -}}
+        {{- with site.Params.tagline -}}
+            {{- $title = printf "%s — %s" site.Title . -}}
+        {{- end -}}
+    {{- end -}}
+    <title>{{ $title }}</title>
+    <script>
+        (function () {
+            try {
+                var mode = localStorage.getItem("gnome-theme");
+                if (mode !== "light" && mode !== "dark" && mode !== "auto") mode = "auto";
+                var resolved = mode === "auto"
+                    ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+                    : mode;
+                document.documentElement.setAttribute("data-theme", resolved);
+            } catch (e) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+    {{ partial "seo.html" . }}
+    <link rel="icon" type="image/svg+xml" href="{{ "gnome/img/favicon.svg" | relURL }}">
+    <link rel="stylesheet" href="{{ "gnome/css/main.css" | relURL }}">
+    {{- with site.Home.OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+    {{- end }}
+</head>
+<body>
+    <div class="site-grain" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {{ partial "header.html" . }}
+    <main id="main" class="container">
+        {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+    <script src="{{ "gnome/js/theme-toggle.js" | relURL }}" defer></script>
+</body>
+</html>

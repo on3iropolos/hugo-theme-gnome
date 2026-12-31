@@ -1,0 +1,28 @@
+name: gnome
+license: MIT
+description: An editorial field-manual Hugo theme with a 16-bit gnome mascot. Man-page structure, monospace typography, warm ink palette, original pixel-art sprites, and light, dark, and auto themes.
+tags:
+  - blog
+  - consulting
+  - resume
+  - portfolio
+  - personal
+  - editorial
+  - field-manual
+  - pixel-art
+  - gnome
+  - technical
+  - minimal
+  - responsive
+  - dark
+  - light
+features:
+  - responsive
+  - light-dark-theme
+  - pixel-art
+  - seo
+  - rss
+min_version: 0.160.1
+author:
+  name: Adelore Lessard
+  homepage: https://gnome.network/

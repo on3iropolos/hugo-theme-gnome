@@ -1,0 +1,14 @@
+<li class="writing-item">
+    {{- if not .Date.IsZero }}
+    <time class="writing-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    {{- else }}
+    <span class="writing-date"></span>
+    {{- end }}
+    <div class="writing-body">
+        <a class="writing-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- with (.Params.summary | default .Summary) }}
+        <p class="writing-summary">{{ . | plainify | truncate 170 }}</p>
+        {{- end }}
+    </div>
+    <a class="writing-more" href="{{ .RelPermalink }}" aria-label="Read {{ .Title }}">read &rarr;</a>
+</li>

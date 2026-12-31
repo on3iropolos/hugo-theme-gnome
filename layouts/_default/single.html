@@ -1,0 +1,24 @@
+{{ define "main" }}
+<article class="prose page-content">
+    <header class="page-head">
+        {{- with .Section }}
+        <p class="eyebrow">{{ . }}</p>
+        {{- end }}
+        <h1>{{ .Title }}</h1>
+        {{- if and .IsPage (eq .Section "posts") }}
+        <p class="meta">
+            {{- if not .Date.IsZero }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            {{- end }}
+            {{- with .ReadingTime }}
+            <span>{{ . }} min read</span>
+            {{- end }}
+        </p>
+        {{- end }}
+        {{- with .Description }}
+        <p class="lede">{{ . }}</p>
+        {{- end }}
+    </header>
+    {{ .Content }}
+</article>
+{{ end }}

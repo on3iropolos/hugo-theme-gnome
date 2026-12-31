@@ -1,0 +1,28 @@
+{{- $section := site.GetPage "/engagements" -}}
+{{- with $section -}}
+{{- with .Pages.ByWeight -}}
+<section class="band" id="engagements">
+    <div class="band-head">
+        <h2 class="band-title"><span class="band-num">01</span> Engagements</h2>
+        <a class="band-link" href="{{ $section.RelPermalink }}">all engagements &rarr;</a>
+    </div>
+    <div class="engagement-grid">
+        {{- range . }}
+        {{- $icon := .Params.icon | default "icon-lantern.svg" }}
+        <a class="engagement-card" href="{{ .RelPermalink }}">
+            <span class="engagement-icon" aria-hidden="true">
+                <img src="{{ printf "gnome/img/%s" $icon | relURL }}" width="32" height="32" alt="">
+            </span>
+            <h3>{{ .Title }}</h3>
+            {{- with (.Params.summary | default .Summary) }}
+            <p>{{ . }}</p>
+            {{- end }}
+            {{- with .Params.fit }}
+            <p class="fit"><span class="fit-label">Good fit if</span> {{ . }}</p>
+            {{- end }}
+        </a>
+        {{- end }}
+    </div>
+</section>
+{{- end -}}
+{{- end -}}

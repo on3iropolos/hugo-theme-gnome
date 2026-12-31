@@ -1,0 +1,21 @@
+{{ define "main" }}
+<article class="prose page-content">
+    <header class="page-head">
+        {{- with .Section }}
+        <p class="eyebrow">{{ . }}</p>
+        {{- end }}
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}
+        <p class="lede">{{ . }}</p>
+        {{- end }}
+    </header>
+    {{ .Content }}
+    {{- if .Pages }}
+    <ul class="writing-list">
+        {{- range .Pages.ByDate.Reverse }}
+        {{- partial "writing-item.html" . }}
+        {{- end }}
+    </ul>
+    {{- end }}
+</article>
+{{ end }}

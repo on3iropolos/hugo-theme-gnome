@@ -1,0 +1,28 @@
+{{ define "main" }}
+<section class="hero">
+    <div class="hero-copy">
+        {{- with (.Params.role | default site.Params.role) }}
+        <p class="eyebrow">{{ . }}</p>
+        {{- end }}
+        <h1>{{ .Title | default site.Title }}</h1>
+        {{- with (.Params.lede | default .Description) }}
+        <p class="hero-lede">{{ . }}</p>
+        {{- end }}
+        <div class="hero-actions">
+            {{- with site.Params.email }}
+            <a class="button" href="mailto:{{ . }}?subject=Engagement%20inquiry">Start a conversation</a>
+            {{- end }}
+            {{- with site.GetPage "/posts" }}
+            <a class="button secondary" href="{{ .RelPermalink }}">Read the writing</a>
+            {{- end }}
+        </div>
+        {{- with .Content }}
+        <div class="hero-note prose">{{ . }}</div>
+        {{- end }}
+    </div>
+    {{ partial "gnome-hero.html" . }}
+</section>
+{{ partial "home-engagements.html" . }}
+{{ partial "home-writing.html" . }}
+{{ partial "home-contact.html" . }}
+{{ end }}

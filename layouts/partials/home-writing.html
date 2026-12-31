@@ -1,0 +1,17 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $recent := first 3 ($posts.ByDate.Reverse) -}}
+{{- with $recent -}}
+<section class="band" id="writing">
+    <div class="band-head">
+        <h2 class="band-title"><span class="band-num">02</span> Recent writing</h2>
+        {{- with site.GetPage "/posts" }}
+        <a class="band-link" href="{{ .RelPermalink }}">all writing &rarr;</a>
+        {{- end }}
+    </div>
+    <ul class="writing-list">
+        {{- range . }}
+        {{- partial "writing-item.html" . }}
+        {{- end }}
+    </ul>
+</section>
+{{- end -}}

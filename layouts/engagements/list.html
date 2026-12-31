@@ -1,0 +1,38 @@
+{{ define "main" }}
+<header class="page-head">
+    <p class="eyebrow">Consulting</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lede">{{ . }}</p>
+    {{- end }}
+</header>
+{{- with .Content }}
+<div class="prose page-intro">{{ . }}</div>
+{{- end }}
+<div class="engagement-list">
+    {{- range .Pages.ByWeight }}
+    {{- $icon := .Params.icon | default "icon-lantern.svg" }}
+    <article class="engagement-row">
+        <span class="engagement-icon" aria-hidden="true">
+            <img src="{{ printf "gnome/img/%s" $icon | relURL }}" width="32" height="32" alt="">
+        </span>
+        <div class="engagement-row-body">
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            {{- with (.Params.summary | default .Summary) }}
+            <p>{{ . }}</p>
+            {{- end }}
+            {{- with .Params.fit }}
+            <p class="fit"><span class="fit-label">Good fit if</span> {{ . }}</p>
+            {{- end }}
+        </div>
+        <a class="engagement-more" href="{{ .RelPermalink }}">details &rarr;</a>
+    </article>
+    {{- end }}
+</div>
+<section class="band">
+    <div class="band-head">
+        <h2 class="band-title">Start a conversation</h2>
+    </div>
+    {{ partial "contact-card.html" . }}
+</section>
+{{ end }}
