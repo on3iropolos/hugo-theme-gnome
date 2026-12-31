@@ -72,13 +72,13 @@ params:
 
 Original pixel art in `static/gnome/img/`:
 
-- `hero-scene.svg`, `hero-scene-day.svg` — 64x40 cyberpunk/nature hero landscape (night and day variants): dithered sky, moon, stars, distant neon city, mountains, pine forest, and lantern glow
-- `gnome-hero-sheet.svg` — three-frame 32x32 sprite sheet for the lantern animation over the hero scene
-- `horizon-strip.svg`, `horizon-strip-day.svg` — repeating 64x8 skyline/forest strip above the footer
+- `hero-scene.svg`, `hero-scene-day.svg` — 210x140 (2x output 420x280) cyberpunk/nature hero landscape in night and day variants: layered cumulus clouds, sky glow, mountains, rocky cliffs with waterfalls, pine forest, lake reflections, and lantern glow
+- `gnome-hero-sheet.svg` — three-frame 48x48 high-fidelity gnome sprite sheet (2x output 288x96) for the lantern animation over the hero scene
+- `horizon-strip.svg`, `horizon-strip-day.svg` — repeating 128x16 (2x output 256x32) skyline, cliff, and forest strip above the footer
 - `under-construction.gif`, `under-construction.png` — animated 288x32 pixel banner at the top of every page (static frame for reduced motion)
 - `gnome-mark.svg`, `favicon.svg` — gnome head mark and site icon
 - `gnome-walk.svg` — footer sprite
-- `gnome-404.svg` — lost gnome scene
+- `gnome-404.svg` — 60x48 lost gnome scene with question mark
 - `icon-cloud.svg`, `icon-spark.svg`, `icon-gear.svg`, `icon-lantern.svg`, `icon-mushroom.svg` — 16x16 engagement and section icons
 
 Pixel art is rendered at integer scale with `image-rendering: pixelated`. The hero animation uses CSS `steps()` and stops under `prefers-reduced-motion`.
