@@ -1,6 +1,6 @@
 # hugo-theme-gnome
 
-An editorial field-manual Hugo theme with 16-bit cyberpunk/nature pixel art and a gnome mascot. Man-page structure, condensed display typography (Anton) with IBM Plex Mono body text, stamp-style link backgrounds, tabbed interactive panels, the Tokyo Night palette (Tokyo Night Day for light mode), original pixel-art scenes and sprites, and light, dark, and auto themes. Built for a personal site that is a consulting front page, resume, and blog in one.
+An editorial field-manual Hugo theme with 16-bit cyberpunk/nature pixel art and a gnome mascot. Man-page structure, an all-OpenMono type system (OpenMono Kinky for body text, OpenMono Condensed for display, Open Mono for code), stamp-style link backgrounds, tabbed interactive panels, the Tokyo Night palette (Tokyo Night Day for light mode), original pixel-art scenes and sprites, and light, dark, and auto themes. Built for a personal site that is a consulting front page, resume, and blog in one.
 
 Standard Hugo only. Plain CSS, one small script for the theme toggle, and no asset build pipeline.
 
@@ -70,8 +70,9 @@ params:
 
 ## Typography and Interactive Elements
 
-- **Anton** (SIL Open Font License) is self-hosted for display headings, buttons, and brand text.
-- **IBM Plex Mono** (SIL Open Font License) is self-hosted for body copy and UI labels.
+- **OpenMono Kinky** (SIL Open Font License) is the body face for copy, UI labels, navigation, and prose.
+- **OpenMono Cond** (SIL Open Font License) is used for display headings, buttons, titles, and brand text.
+- **Open Mono** (SIL Open Font License) is used for inline code and code blocks; all fonts are self-hosted with metric-matched local fallbacks.
 - Prose links use a solid stamp-style background with a contrasting ink color; navigation, band links, footer links, and copy buttons use the same highlight language on hover and focus.
 - The contact panel switches between an `email` tab and an `agent` tab using a small accessible `components.js` script; the agent tab includes a copyable prompt.
 - Band sections use a left rail heading column on desktop and stack on narrow screens.
