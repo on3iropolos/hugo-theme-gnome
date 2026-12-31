@@ -1,6 +1,6 @@
 # hugo-theme-gnome
 
-An editorial field-manual Hugo theme with a 16-bit gnome mascot. Man-page structure, monospace typography, the Tokyo Night palette (Tokyo Night Day for light mode), original pixel-art sprites, and light, dark, and auto themes. Built for a personal site that is a consulting front page, resume, and blog in one.
+An editorial field-manual Hugo theme with 16-bit cyberpunk/nature pixel art and a gnome mascot. Man-page structure, monospace typography, the Tokyo Night palette (Tokyo Night Day for light mode), original pixel-art scenes and sprites, and light, dark, and auto themes. Built for a personal site that is a consulting front page, resume, and blog in one.
 
 Standard Hugo only. Plain CSS, one small script for the theme toggle, and no asset build pipeline.
 
@@ -70,15 +70,17 @@ params:
 
 ## Pixel Art
 
-Original sprites in `static/gnome/img/`:
+Original pixel art in `static/gnome/img/`:
 
-- `gnome-hero-sheet.svg` — three-frame 32x32 sprite sheet for the hero lantern animation
+- `hero-scene.svg`, `hero-scene-day.svg` — 64x40 cyberpunk/nature hero landscape (night and day variants): dithered sky, moon, stars, distant neon city, mountains, pine forest, and lantern glow
+- `gnome-hero-sheet.svg` — three-frame 32x32 sprite sheet for the lantern animation over the hero scene
+- `horizon-strip.svg`, `horizon-strip-day.svg` — repeating 64x8 skyline/forest strip above the footer
 - `gnome-mark.svg`, `favicon.svg` — gnome head mark and site icon
 - `gnome-walk.svg` — footer sprite
 - `gnome-404.svg` — lost gnome scene
 - `icon-cloud.svg`, `icon-spark.svg`, `icon-gear.svg`, `icon-lantern.svg`, `icon-mushroom.svg` — 16x16 engagement and section icons
 
-Sprites are rendered at integer scale with `image-rendering: pixelated`. The hero animation uses CSS `steps()` and stops under `prefers-reduced-motion`.
+Pixel art is rendered at integer scale with `image-rendering: pixelated`. The hero animation uses CSS `steps()` and stops under `prefers-reduced-motion`.
 
 ## License
 

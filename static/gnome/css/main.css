@@ -322,9 +322,9 @@ main,
     box-shadow: 3px 3px 0 var(--border-strong);
 }
 
-/* Gnome hero figure */
+/* Gnome hero landscape */
 
-.gnome-figure {
+.hero-scene-figure {
     margin: 0;
     display: flex;
     flex-direction: column;
@@ -332,16 +332,34 @@ main,
     gap: 0.75rem;
 }
 
-.gnome-stage {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.hero-scene {
+    position: relative;
+    width: 320px;
+    max-width: 100%;
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg);
+    background-image: url("../img/hero-scene-day.svg");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    box-shadow: inset 0 0 0 1px var(--bg), 4px 4px 0 var(--accent-border);
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
 }
 
-.gnome-sprite {
-    --gnome-scale: 6;
+[data-theme="dark"] .hero-scene {
+    background-image: url("../img/hero-scene.svg");
+}
+
+.hero-gnome {
+    --gnome-scale: 4;
+    position: absolute;
+    left: 50%;
+    bottom: 15%;
     width: calc(32px * var(--gnome-scale));
     height: calc(32px * var(--gnome-scale));
+    transform: translateX(-50%);
     background-image: url("../img/gnome-hero-sheet.svg");
     background-repeat: no-repeat;
     background-position: 0 0;
@@ -360,16 +378,7 @@ main,
     }
 }
 
-.gnome-ground {
-    width: calc(100% + 1.5rem);
-    height: 6px;
-    margin-top: 0.35rem;
-    opacity: 0.65;
-    background-image: repeating-conic-gradient(var(--border-strong) 0 25%, transparent 0 50%);
-    background-size: 6px 6px;
-}
-
-.gnome-figure figcaption {
+.hero-scene-figure figcaption {
     margin: 0;
     color: var(--ink-faint);
     font-size: 0.62rem;
@@ -377,7 +386,7 @@ main,
     text-transform: uppercase;
 }
 
-.gnome-figure figcaption b {
+.hero-scene-figure figcaption b {
     color: var(--accent-strong);
     font-weight: 400;
 }
@@ -445,17 +454,18 @@ main,
     flex-direction: column;
     gap: 0.7rem;
     padding: 1.2rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--ink);
     text-decoration: none;
+    box-shadow: inset 0 0 0 1px var(--bg);
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .engagement-card:hover {
     border-color: var(--accent);
     transform: translate(-3px, -3px);
-    box-shadow: 3px 3px 0 var(--accent-border);
+    box-shadow: inset 0 0 0 1px var(--bg), 3px 3px 0 var(--accent-border);
 }
 
 .engagement-card h3 {
@@ -602,8 +612,9 @@ main,
     align-items: flex-start;
     gap: 1.25rem;
     padding: 1.4rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--bg);
 }
 
 .contact-lead {
@@ -829,15 +840,16 @@ main,
     gap: 1.25rem;
     align-items: start;
     padding: 1.25rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--bg);
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .engagement-row:hover {
     border-color: var(--accent);
     transform: translate(-3px, -3px);
-    box-shadow: 3px 3px 0 var(--accent-border);
+    box-shadow: inset 0 0 0 1px var(--bg), 3px 3px 0 var(--accent-border);
 }
 
 .engagement-row h2 {
@@ -920,10 +932,23 @@ main,
 
 .site-footer {
     margin-top: clamp(4rem, 9vw, 6rem);
-    border-top: 1px solid var(--border);
-    padding: 1.4rem 0 2.4rem;
+    padding: 0 0 2.4rem;
     color: var(--ink-dim);
     font-size: 0.74rem;
+}
+
+.footer-horizon {
+    height: 32px;
+    margin-bottom: 1.25rem;
+    background-image: url("../img/horizon-strip-day.svg");
+    background-repeat: repeat-x;
+    background-size: 256px 32px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+[data-theme="dark"] .footer-horizon {
+    background-image: url("../img/horizon-strip.svg");
 }
 
 .footer-inner {
@@ -1023,8 +1048,12 @@ main,
         padding-top: 2.25rem;
     }
 
-    .gnome-sprite {
-        --gnome-scale: 4;
+    .hero-scene {
+        width: 256px;
+    }
+
+    .hero-gnome {
+        --gnome-scale: 3;
     }
 
     .hero h1 {
@@ -1084,7 +1113,7 @@ main,
         transition-duration: 0.001ms !important;
     }
 
-    .gnome-sprite {
+    .hero-gnome {
         animation: none !important;
         background-position: 0 0 !important;
     }
