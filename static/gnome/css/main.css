@@ -3,24 +3,26 @@
 :root {
     --font-mono: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
-    --bg: #f4efe4;
-    --surface: #ebe3d2;
-    --elevated: #fbf7ee;
-    --ink: #1c1a17;
-    --ink-dim: #575146;
-    --ink-faint: #7d7565;
-    --border: #c9bfab;
-    --border-strong: #968b76;
-    --accent: #a8492a;
-    --accent-strong: #7f341d;
-    --accent-contrast: #fbf7ee;
-    --accent-border: #b98a75;
-    --moss: #4c6942;
-    --lantern: #a86f12;
-    --code-bg: #e7decc;
+    /* Tokyo Night Day (light) */
+    --bg: #e1e2e7;
+    --surface: #e9e9ed;
+    --elevated: #eef0f4;
+    --ink: #3760bf;
+    --ink-dim: #4b5891;
+    --ink-faint: #56608f;
+    --border: #c4c8da;
+    --border-strong: #a8aecb;
+    --accent: #3760bf;
+    --accent-strong: #7040c9;
+    --accent-contrast: #e9e9ed;
+    --accent-border: #b7a1e0;
+    --moss: #587539;
+    --lantern: #7a5a26;
+    --code-bg: #d0d1d8;
+    --icon-bg: #d9dbe4;
 
-    --selection-bg: #d76a4f;
-    --selection-ink: #16130f;
+    --selection-bg: #3760bf;
+    --selection-ink: #e9e9ed;
 
     --page-width: 62rem;
     --edge: clamp(1rem, 4vw, 2.5rem);
@@ -28,24 +30,26 @@
 }
 
 [data-theme="dark"] {
-    --bg: #11100e;
-    --surface: #191714;
-    --elevated: #211e19;
-    --ink: #ece4d5;
-    --ink-dim: #b7ae9c;
-    --ink-faint: #8a8172;
-    --border: #322e27;
-    --border-strong: #554e42;
-    --accent: #d9774f;
-    --accent-strong: #eb9873;
-    --accent-contrast: #171310;
-    --accent-border: #6b3f2e;
-    --moss: #8aa47c;
-    --lantern: #e2b45c;
-    --code-bg: #1b1915;
+    /* Tokyo Night */
+    --bg: #1a1b26;
+    --surface: #1f2335;
+    --elevated: #24283b;
+    --ink: #c0caf5;
+    --ink-dim: #a9b1d6;
+    --ink-faint: #8990b3;
+    --border: #292e42;
+    --border-strong: #3b4261;
+    --accent: #7aa2f7;
+    --accent-strong: #7dcfff;
+    --accent-contrast: #16161e;
+    --accent-border: #3d59a1;
+    --moss: #9ece6a;
+    --lantern: #e0af68;
+    --code-bg: #16161e;
+    --icon-bg: #24283b;
 
-    --selection-bg: #b5432f;
-    --selection-ink: #f5efe2;
+    --selection-bg: #bb9af7;
+    --selection-ink: #1a1b26;
 }
 
 *,
@@ -492,7 +496,7 @@ main,
     height: 42px;
     padding: 4px;
     border: 1px solid var(--border-strong);
-    background: #f4efe4;
+    background: var(--icon-bg);
     flex: none;
 }
 

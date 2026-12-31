@@ -1,6 +1,6 @@
 # hugo-theme-gnome
 
-An editorial field-manual Hugo theme with a 16-bit gnome mascot. Man-page structure, monospace typography, a warm ink palette, original pixel-art sprites, and light, dark, and auto themes. Built for a personal site that is a consulting front page, resume, and blog in one.
+An editorial field-manual Hugo theme with a 16-bit gnome mascot. Man-page structure, monospace typography, the Tokyo Night palette (Tokyo Night Day for light mode), original pixel-art sprites, and light, dark, and auto themes. Built for a personal site that is a consulting front page, resume, and blog in one.
 
 Standard Hugo only. Plain CSS, one small script for the theme toggle, and no asset build pipeline.
 
