@@ -10,23 +10,25 @@
 {{- with .Content }}
 <div class="prose page-intro">{{ . }}</div>
 {{- end }}
-<div class="engagement-list">
+<div class="engagement-details">
     {{- range .Pages.ByWeight }}
     {{- $icon := .Params.icon | default "icon-lantern.svg" }}
-    <article class="engagement-row">
-        <span class="engagement-icon" aria-hidden="true">
-            <img src="{{ printf "gnome/img/%s" $icon | relURL }}" width="32" height="32" alt="">
-        </span>
-        <div class="engagement-row-body">
-            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <article class="engagement-detail" id="{{ .File.ContentBaseName }}">
+        <header class="engagement-detail-head">
+            <span class="engagement-icon" aria-hidden="true">
+                <img src="{{ printf "gnome/img/%s" $icon | relURL }}" width="32" height="32" alt="">
+            </span>
+            <h2 class="engagement-detail-title">{{ .Title }}</h2>
             {{- with (.Params.summary | default .Summary) }}
-            <p>{{ . }}</p>
+            <p class="engagement-detail-summary">{{ . }}</p>
             {{- end }}
             {{- with .Params.fit }}
             <p class="fit"><span class="fit-label">Good fit if</span> {{ . }}</p>
             {{- end }}
+        </header>
+        <div class="prose engagement-detail-body">
+            {{ .Content }}
         </div>
-        <a class="engagement-more" href="{{ .RelPermalink }}">details &rarr;</a>
     </article>
     {{- end }}
 </div>

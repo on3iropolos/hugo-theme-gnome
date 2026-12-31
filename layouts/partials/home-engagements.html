@@ -11,7 +11,7 @@
         <div class="engagement-grid">
             {{- range . }}
             {{- $icon := .Params.icon | default "icon-lantern.svg" }}
-            <a class="engagement-card" href="{{ .RelPermalink }}">
+            <a class="engagement-card" href="{{ $section.RelPermalink }}#{{ .File.ContentBaseName }}">
                 <span class="engagement-icon" aria-hidden="true">
                     <img src="{{ printf "gnome/img/%s" $icon | relURL }}" width="32" height="32" alt="">
                 </span>

@@ -64,7 +64,7 @@ params:
 ## Content
 
 - **Home** (`content/_index.md`): `title` is the hero headline, `role` overrides the eyebrow, and `lede` is the hero paragraph.
-- **Engagements** (`content/engagements/*.md`): pages with `summary`, `fit`, `icon`, and `weight` front matter. Icons live in `static/gnome/img/` and include `icon-cloud.svg`, `icon-spark.svg`, `icon-gear.svg`, `icon-lantern.svg`, and `icon-mushroom.svg`.
+- **Engagements** (`content/engagements/*.md`): child pages with `summary`, `fit`, `icon`, and `weight` front matter are rendered inline on the single `/engagements/` page, not as separate pages. Set `_build: { render: never }` on each child page so Hugo only generates the single page; home cards link to `#anchor` sections. Icons live in `static/gnome/img/` and include `icon-cloud.svg`, `icon-spark.svg`, `icon-gear.svg`, `icon-lantern.svg`, and `icon-mushroom.svg`.
 - **Writing** (`content/posts/`): paginated list and article pages. Use a `summary` front matter field for list text.
 - **Resume** and **About**: regular section pages rendered as prose.
 
