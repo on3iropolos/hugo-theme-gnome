@@ -1,31 +1,32 @@
 {{- $section := site.GetPage "/engagements" -}}
 {{- with $section -}}
 {{- with .Pages.ByWeight -}}
-<section class="band" id="engagements">
-    <div class="band-head">
-        <h2 class="band-title"><span class="band-num">01</span><span class="band-icon" aria-hidden="true"><img src="{{ "gnome/img/icon-cloud.svg" | relURL }}" width="18" height="18" alt=""></span> Engagements</h2>
-        <p class="band-desc">Short, goal-focused work.</p>
-        <a class="band-link" href="{{ $section.RelPermalink }}">all engagements &rarr;</a>
-    </div>
-    <div class="band-body">
-        <div class="engagement-grid">
-            {{- range . }}
-            {{- $icon := .Params.icon | default "icon-lantern.svg" }}
-            <a class="engagement-card" href="{{ $section.RelPermalink }}#{{ .File.ContentBaseName }}">
-                <span class="engagement-icon" aria-hidden="true">
-                    <img src="{{ printf "gnome/img/%s" $icon | relURL }}" width="32" height="32" alt="">
-                </span>
-                <h3>{{ .Title }}</h3>
+<section class="flow-section" id="engagements">
+    <header class="flow-head">
+        <h2>Engagements</h2>
+        <p>Three focused ways to work together on a concrete goal.</p>
+    </header>
+    <div class="engagement-open-list">
+        {{- range . }}
+        {{- $icon := .Params.icon | default "icon-lantern.svg" }}
+        <a class="engagement-open" href="{{ $section.RelPermalink }}#{{ .File.ContentBaseName }}">
+            <span class="engagement-art" aria-hidden="true">
+                <img src="{{ printf "gnome/img/%s" $icon | relURL }}" width="64" height="64" alt="">
+            </span>
+            <span class="engagement-open-copy">
+                <strong class="engagement-open-title">{{ .Title }}</strong>
                 {{- with (.Params.summary | default .Summary) }}
-                <p>{{ . }}</p>
+                <span class="engagement-open-summary">{{ . }}</span>
                 {{- end }}
                 {{- with .Params.fit }}
-                <p class="fit"><span class="fit-label">Good fit if</span> {{ . }}</p>
+                <span class="engagement-open-fit"><span class="fit-label">Good fit if</span> {{ . }}</span>
                 {{- end }}
-            </a>
-            {{- end }}
-        </div>
+            </span>
+            <span class="open-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        {{- end }}
     </div>
+    <p class="flow-more"><a class="text-link" href="{{ $section.RelPermalink }}">How engagements work &rarr;</a></p>
 </section>
 {{- end -}}
 {{- end -}}

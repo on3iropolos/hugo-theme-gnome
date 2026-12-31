@@ -1,30 +1,30 @@
 {{ define "main" }}
-<header class="page-head">
-    {{ partial "page-badge.html" . }}
-    <p class="eyebrow">Writing</p>
-    <h1>{{ .Title }}</h1>
-    {{- with .Description }}
-    <p class="lede">{{ . }}</p>
+<section class="page-hero">
+    <div class="container page-head">
+        {{ partial "page-badge.html" . }}
+        <p class="eyebrow">Writing</p>
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}
+        <p class="lede">{{ . }}</p>
+        {{- end }}
+    </div>
+</section>
+<div class="container page-body">
+    {{- with .Content }}
+    <div class="prose page-intro">{{ . }}</div>
     {{- end }}
-</header>
-{{- with .Content }}
-<div class="prose page-intro">{{ . }}</div>
-{{- end }}
-{{- $paginator := .Paginate .Pages }}
-<ul class="writing-list">
-    {{- range $paginator.Pages }}
-    {{- partial "writing-item.html" . }}
+    {{- $paginator := .Paginate .Pages }}
+    <ul class="writing-list">
+        {{- range $paginator.Pages }}
+        {{- partial "writing-item.html" . }}
+        {{- end }}
+    </ul>
+    {{- if gt $paginator.TotalPages 1 }}
+    <nav class="pagination" aria-label="Pagination">
+        <span>{{- if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">&larr; newer</a>{{- end }}</span>
+        <span>page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+        <span>{{- if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">older &rarr;</a>{{- end }}</span>
+    </nav>
     {{- end }}
-</ul>
-{{- if gt $paginator.TotalPages 1 }}
-<nav class="pagination" aria-label="Pagination">
-    <span>
-        {{- if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">&laquo; newer</a>{{- end }}
-    </span>
-    <span>page {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
-    <span>
-        {{- if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">older &raquo;</a>{{- end }}
-    </span>
-</nav>
-{{- end }}
+</div>
 {{ end }}

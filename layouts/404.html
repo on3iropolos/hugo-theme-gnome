@@ -1,9 +1,11 @@
 {{ define "main" }}
-<section class="not-found">
-    <img class="not-found-sprite" src="{{ "gnome/img/gnome-404.svg" | relURL }}" width="240" height="192" alt="Pixel-art gnome looking puzzled beside a question mark">
-    <p class="eyebrow">404</p>
-    <h1>This path isn't on the map.</h1>
-    <p class="lede">The page moved, or it never existed. Head back to camp.</p>
-    <a class="button" href="{{ "/" | relURL }}">Back to home</a>
-</section>
+<div class="container">
+    <section class="not-found">
+        <img class="not-found-sprite" src="{{ "gnome/img/gnome-404.svg" | relURL }}" width="240" height="192" alt="Pixel-art gnome looking puzzled beside a question mark">
+        <p class="eyebrow">404</p>
+        <h1>This path isn't on the map.</h1>
+        <p class="lede">The page moved, or it never existed. Head back to camp.</p>
+        <a class="button" href="{{ "/" | relURL }}">Back to home</a>
+    </section>
+</div>
 {{ end }}

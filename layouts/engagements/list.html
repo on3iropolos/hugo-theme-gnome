@@ -1,44 +1,48 @@
 {{ define "main" }}
-<header class="page-head">
-    {{ partial "page-badge.html" . }}
-    <p class="eyebrow">Consulting</p>
-    <h1>{{ .Title }}</h1>
-    {{- with .Description }}
-    <p class="lede">{{ . }}</p>
-    {{- end }}
-</header>
-{{- with .Content }}
-<div class="prose page-intro">{{ . }}</div>
-{{- end }}
-<div class="engagement-details">
-    {{- range .Pages.ByWeight }}
-    {{- $icon := .Params.icon | default "icon-lantern.svg" }}
-    <article class="engagement-detail" id="{{ .File.ContentBaseName }}">
-        <header class="engagement-detail-head">
-            <span class="engagement-icon" aria-hidden="true">
-                <img src="{{ printf "gnome/img/%s" $icon | relURL }}" width="32" height="32" alt="">
-            </span>
-            <h2 class="engagement-detail-title">{{ .Title }}</h2>
-            {{- with (.Params.summary | default .Summary) }}
-            <p class="engagement-detail-summary">{{ . }}</p>
-            {{- end }}
-            {{- with .Params.fit }}
-            <p class="fit"><span class="fit-label">Good fit if</span> {{ . }}</p>
-            {{- end }}
-        </header>
-        <div class="prose engagement-detail-body">
-            {{ .Content }}
-        </div>
-    </article>
-    {{- end }}
-</div>
-<section class="band">
-    <div class="band-head">
-        <h2 class="band-title"><span class="band-icon" aria-hidden="true"><img src="{{ "gnome/img/icon-lantern.svg" | relURL }}" width="18" height="18" alt=""></span> Start a conversation</h2>
-        <p class="band-desc">Email or hand a prompt to your agent.</p>
-    </div>
-    <div class="band-body">
-        {{ partial "contact-widget.html" . }}
+<section class="page-hero">
+    <div class="container page-head">
+        {{ partial "page-badge.html" . }}
+        <p class="eyebrow">Consulting</p>
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}
+        <p class="lede">{{ . }}</p>
+        {{- end }}
     </div>
 </section>
+<div class="container page-body">
+    {{- with .Content }}
+    <div class="prose page-intro">{{ . }}</div>
+    {{- end }}
+    <div class="engagement-details">
+        {{- range .Pages.ByWeight }}
+        {{- $icon := .Params.icon | default "icon-lantern.svg" }}
+        <article class="engagement-detail" id="{{ .File.ContentBaseName }}">
+            <header class="engagement-detail-head">
+                <span class="engagement-icon" aria-hidden="true">
+                    <img src="{{ printf "gnome/img/%s" $icon | relURL }}" width="64" height="64" alt="">
+                </span>
+                <div class="engagement-detail-copy">
+                    <h2 class="engagement-detail-title">{{ .Title }}</h2>
+                    {{- with (.Params.summary | default .Summary) }}
+                    <p class="engagement-detail-summary">{{ . }}</p>
+                    {{- end }}
+                    {{- with .Params.fit }}
+                    <p class="fit"><span class="fit-label">Good fit if</span> {{ . }}</p>
+                    {{- end }}
+                </div>
+            </header>
+            <div class="prose engagement-detail-body">
+                {{ .Content }}
+            </div>
+        </article>
+        {{- end }}
+    </div>
+    <section class="flow-section contact-flow">
+        <header class="flow-head">
+            <h2>Start a conversation</h2>
+            <p>Email or hand a prompt to your agent.</p>
+        </header>
+        {{ partial "contact-widget.html" . }}
+    </section>
+</div>
 {{ end }}
