@@ -1,6 +1,5 @@
 {{ define "main" }}
 <section class="hero">
-    {{ partial "gnome-hero.html" . }}
     <div class="container hero-inner">
         <div class="hero-copy">
             {{- with (.Params.role | default site.Params.role) }}
